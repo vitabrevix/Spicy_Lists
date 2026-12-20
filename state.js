@@ -103,6 +103,22 @@ const ROLE_PAIRS = [
       return null;
     },
   },
+  {
+    key: 'speaker',
+    prefix: 'I speak for',
+    options: [
+      { val: 'dom',    label: 'Self' },
+      { val: 'switch', label: 'Both' },
+      { val: 'sub',    label: 'Partner' },
+    ],
+    // Only the plain "Self" / "Partner" columns (not "You -> Partner" etc.)
+    sideOf(col) {
+      const c = String(col).trim().toLowerCase();
+      if (c === 'self')    return 'dom';
+      if (c === 'partner') return 'sub';
+      return null;
+    },
+  },
 ];
 
 // Current pick per pair key: 'dom' | 'switch' | 'sub'. Absent/'switch' hides nothing.

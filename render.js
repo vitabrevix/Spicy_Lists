@@ -89,7 +89,7 @@ function renderRoleSelectors() {
   let html = '';
   active.forEach(pair => {
     const sel = roleSelections[pair.key] || 'switch';
-    html += `<div class="role-selector"><span class="role-selector-label">I am</span><div class="role-seg">`;
+    html += `<div class="role-selector"><span class="role-selector-label">${esc(pair.prefix || 'I am')}</span><div class="role-seg">`;
     pair.options.forEach(opt => {
       html += `<button type="button" class="role-seg-btn${sel === opt.val ? ' active' : ''}"
         onclick="setRoleSelection('${pair.key}','${opt.val}')">${esc(opt.label)}</button>`;
@@ -418,6 +418,7 @@ function renderLists() {
         b.style.position = 'absolute';
         b.style.left     = _masonryCache.blockX[i]  + 'px';
         b.style.top      = _masonryCache.blockTop[i] + 'px';
+        _masonrySetWidth(b, _masonryCache.blockW[i], _masonryCache.stretched[i]);
       });
     }
   }

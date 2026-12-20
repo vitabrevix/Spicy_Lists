@@ -467,6 +467,9 @@ button:hover { background: var(--bg-hover); }
   position: absolute;
   box-sizing: border-box;
 }
+.lists-grid.masonry-active .list-block.masonry-stretched .list-table {
+  width: 100%;
+}
 
 .list-title-row {
   display: flex;
