@@ -237,10 +237,12 @@ async function initPremade() {
   // URL Preset + Dot Loading
   // ?p=Name1,Name2 loads presets in order (first = replace, rest = add).
   // ?d=<encoded> restores selected dot values after all presets are applied.
+  // ?r=<slots> restores role picker selections (see encodeRoleSelections).
   const urlParams = new URLSearchParams(location.search);
   const pParam = urlParams.get('p');
   const dParam = urlParams.get('d');
   const bParam = urlParams.get('b');
+  const rParam = urlParams.get('r');
   const urlPresetNames = pParam
     ? pParam.split(',').map(s => s.trim()).filter(Boolean)
     : [];
@@ -283,8 +285,12 @@ async function initPremade() {
   if (dParam) {
     applyEncodedDots(dParam);
     if (bParam) applyEncodedBlends(bParam);
-    render();
   }
+  if (rParam) {
+    applyEncodedRoles(rParam);
+    _masonryCache = null;
+  }
+  if (dParam || rParam) render();
 
   try {
     const res = await fetch('./premade/index.json');

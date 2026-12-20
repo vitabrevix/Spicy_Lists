@@ -146,6 +146,29 @@ function applyEncodedBlends(encoded) {
   }
 }
 
+// r= : role picker selections, one comma-separated slot per ROLE_PAIRS entry
+// (in that order). '0' = left option (dom side), '1' = right option (sub side),
+// empty = center/default. Trailing empty slots are dropped, so all-default
+// produces an empty string and the param is omitted. Ex: r=,,1 -> Masochist.
+function encodeRoleSelections() {
+  const slots = ROLE_PAIRS.map(pair => {
+    const sel = roleSelections[pair.key];
+    return sel === 'dom' ? '0' : sel === 'sub' ? '1' : '';
+  });
+  while (slots.length > 0 && slots[slots.length - 1] === '') slots.pop();
+  return slots.join(',');
+}
+
+function applyEncodedRoles(encoded) {
+  if (!encoded) return;
+  encoded.split(',').forEach((v, i) => {
+    const pair = ROLE_PAIRS[i];
+    if (!pair) return;
+    if (v === '0') roleSelections[pair.key] = 'dom';
+    else if (v === '1') roleSelections[pair.key] = 'sub';
+  });
+}
+
 // Share URL
 function buildShareUrl() {
   const base = location.origin + location.pathname;
@@ -157,6 +180,8 @@ function buildShareUrl() {
   if (dotStr) parts.push('d=' + dotStr);
   const blendStr = encodeBlends();
   if (blendStr) parts.push('b=' + blendStr);
+  const roleStr = encodeRoleSelections();
+  if (roleStr) parts.push('r=' + roleStr);
   if (parts.length === 0) return base;
   return base + '?' + parts.join('&');
 }

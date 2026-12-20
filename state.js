@@ -73,6 +73,36 @@ const ROLE_PAIRS = [
       return null;
     },
   },
+  {
+    key: 'sadomaso',
+    minLists: 1,   // only one Pain list exists in the premades
+    options: [
+      { val: 'dom',    label: 'Sadist' },
+      { val: 'switch', label: 'SadoMaso' },
+      { val: 'sub',    label: 'Masochist' },
+    ],
+    sideOf(col) {
+      const c = String(col).toLowerCase();
+      if (/sadist/.test(c))    return 'dom';
+      if (/masochist/.test(c)) return 'sub';
+      return null;
+    },
+  },
+  {
+    key: 'degradation',
+    minLists: 1,   // only one Degradation list exists in the premades
+    options: [
+      { val: 'dom',    label: 'Degrader' },
+      { val: 'switch', label: 'Switch' },
+      { val: 'sub',    label: 'Degradee' },
+    ],
+    sideOf(col) {
+      const c = String(col).toLowerCase();
+      if (/degrader/.test(c)) return 'dom';
+      if (/degradee/.test(c)) return 'sub';
+      return null;
+    },
+  },
 ];
 
 // Current pick per pair key: 'dom' | 'switch' | 'sub'. Absent/'switch' hides nothing.
@@ -90,10 +120,11 @@ function listHasRolePair(list, pair) {
   return dom && sub;
 }
 
-// Pairs whose selector should show: 2+ lists expose both sides.
+// Pairs whose selector should show: at least pair.minLists (default 2) lists
+// expose both sides.
 function activeRolePairs() {
   return ROLE_PAIRS.filter(pair =>
-    lists.reduce((n, l) => n + (listHasRolePair(l, pair) ? 1 : 0), 0) >= 2
+    lists.reduce((n, l) => n + (listHasRolePair(l, pair) ? 1 : 0), 0) >= (pair.minLists || 2)
   );
 }
 
